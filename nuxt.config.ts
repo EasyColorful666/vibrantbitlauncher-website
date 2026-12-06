@@ -20,7 +20,7 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://vbl.easycolorful.c
 const siteName = 'Vibrantbit Launcher'
 const siteTitle = 'Vibrantbit Launcher — 跨平台 Minecraft 启动器'
 const siteDesc =
-  'Vibrantbit Launcher 是界面跑在自研 UI 框架上的跨平台 Minecraft 启动器：布局、绘制、文本、输入、窗口全部自己实现，不依赖现成 UI 库；Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows 与 Linux 都有发布包。'
+  'Vibrantbit Launcher 是界面跑在自研 UI 框架上的跨平台 Minecraft 启动器：布局、绘制、文本、输入、窗口全部自己实现，不依赖现成 UI 库；Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows、Linux 与 macOS 都有发布包。'
 const ogImage = `${siteUrl}/screens/launch.png`
 const repoUrl = 'https://github.com/EasyColorful666/VibrantbitLauncher.New'
 
@@ -64,7 +64,7 @@ const jsonLd = {
       description: siteDesc,
       applicationCategory: 'GameApplication',
       applicationSubCategory: 'Minecraft launcher',
-      operatingSystem: 'Windows, Linux',
+      operatingSystem: 'Windows, Linux, macOS',
       softwareVersion,
       inLanguage: 'zh-CN',
       url: `${siteUrl}/`,

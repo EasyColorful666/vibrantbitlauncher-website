@@ -6,7 +6,7 @@ export const SITE = {
   repo: 'https://github.com/EasyColorful666/VibrantbitLauncher.New',
   releases: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/releases',
   issues: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/issues',
-  version: '1.0.14.0',
+  version: '1.0.15.0',
   releasedAt: '2026-12-06',
   accent: '#0078D4'
 }
@@ -30,6 +30,16 @@ export const PLATFORMS = [
     assets: [
       { rid: 'linux-x64', arch: 'x64', file: 'VibrantbitLauncher-linux-x64.tar.gz', fmt: 'tar.gz', note: { zh: 'x86_64 / AMD64', en: 'x86_64 / AMD64' } },
       { rid: 'linux-arm64', arch: 'ARM64', file: 'VibrantbitLauncher-linux-arm64.tar.gz', fmt: 'tar.gz', note: { zh: 'aarch64 / 树莓派', en: 'aarch64 / Raspberry Pi' } }
+    ]
+  },
+  {
+    id: 'macos',
+    icon: 'command',
+    name: { zh: 'macOS', en: 'macOS' },
+    arch: { zh: 'macOS 12 以上', en: 'macOS 12 or later' },
+    assets: [
+      { rid: 'osx-arm64', arch: 'Apple 芯片', file: 'VibrantbitLauncher-osx-arm64.tar.gz', fmt: 'tar.gz / .app', note: { zh: 'M 系列芯片', en: 'M-series chips' } },
+      { rid: 'osx-x64', arch: 'Intel', file: 'VibrantbitLauncher-osx-x64.tar.gz', fmt: 'tar.gz / .app', note: { zh: 'Intel 的 Mac', en: 'Intel Macs' } }
     ]
   }
 ]
@@ -73,7 +83,7 @@ export const CONTENT = {
       eyebrow: '自研界面框架 · .NET 10 · AGPL-3.0',
       title: 'Minecraft',
       titleAccent: '启动器。',
-      desc: '装版本、装模组、管账号、开联机，一个窗口里做完。界面跑在自己写的 UI 框架上，Windows 和 Linux 都有对应的包。',
+      desc: '装版本、装模组、管账号、开联机，一个窗口里做完。界面跑在自己写的 UI 框架上，Windows、Linux 和 macOS 都有对应的包。',
       primary: '下载',
       secondary: '去 GitHub 看看',
       tabs: [
@@ -109,13 +119,13 @@ export const CONTENT = {
         { label: '运行环境', ours: '框架依赖的单文件发布，机器上要有 .NET 10 运行时' },
         { label: '模组来源', ours: 'Modrinth' },
         { label: '账号', ours: '微软正版、离线名字、Yggdrasil 外置登录' },
-        { label: '界面', ours: '自研框架 Vibrant.UI：SkiaSharp 自绘，Win32 / X11 后端，亮暗主题与主题色可改' },
+        { label: '界面', ours: '自研框架 Vibrant.UI：SkiaSharp 自绘，Win32 / X11 / AppKit 后端，亮暗主题与主题色可改' },
         { label: '联机', ours: '内置 EasyTier 虚拟局域网，不用公网 IP' },
         { label: '许可', ours: 'AGPL-3.0' }
       ],
       matrix: {
         title: { zh: '平台与架构', en: 'Platforms and architectures' },
-        sub: { zh: '三个构建目标，覆盖 Windows 与 Linux。', en: 'Three build targets across Windows and Linux.' },
+        sub: { zh: '五个构建目标，覆盖 Windows、Linux 与 macOS。', en: 'Five build targets across Windows, Linux and macOS.' },
         foot: { zh: '个构建目标', en: 'build targets' },
         groups: [
           {
@@ -127,6 +137,11 @@ export const CONTENT = {
             os: 'Linux',
             note: { zh: 'glibc 2.31 以上', en: 'glibc 2.31+' },
             archs: ['x64', 'ARM64']
+          },
+          {
+            os: 'macOS',
+            note: { zh: '12 以上', en: '12 or later' },
+            archs: ['Apple 芯片', 'Intel']
           }
         ]
       }
@@ -134,7 +149,7 @@ export const CONTENT = {
     download: {
       kicker: '下载',
       title: '下载',
-      sub: 'Windows 用 zip，Linux 用 tar.gz。包内不含运行时，需要先装 .NET 10。',
+      sub: 'Windows 用 zip，Linux 用 tar.gz，macOS 用 tar.gz（里面是 .app）。包内不含运行时，需要先装 .NET 10。',
       latest: '最新版',
       published: '发布于',
       form: '不含运行时',
@@ -179,6 +194,7 @@ export const CONTENT = {
       title: '常见问题',
       sub: '没写到的，去 Issues 问。',
       items: [
+        { q: 'macOS 上提示「已损坏，无法打开」？', a: '这是 Gatekeeper 对「从浏览器下载、又不是 App Store 签名」的包的标准反应。双击包里的 install.command 跑一次就好：它会去掉下载隔离属性并做一次本地签名。还是不行就在「终端」里手动执行 xattr -dr com.apple.quarantine /Applications/VibrantbitLauncher.app 和 codesign --force --deep --sign - /Applications/VibrantbitLauncher.app。' },
         { q: '要自己装 Java 或 .NET 吗？', a: 'Java 不用，.NET 10 要先装。发布包不含运行时，去 dotnet.microsoft.com 下个 Desktop Runtime 装一次即可；Java 会按游戏版本自动下载，不想用自动下的可以在设置里指到本地 JDK。' },
         { q: '支持哪些加载器？', a: 'Forge、NeoForge、Fabric、Quilt 和原版。Forge 和 NeoForge 的 maven 在国内经常连不上，会自己换 BMCLAPI 镜像。' },
         { q: '愚人节版本怎么回事？', a: 'Mojang 清单里没这个分类，15w14a、24w14potato 这些都写成 snapshot。启动器按 id 单独认了 8 个，不然它们会混在测试版里。' },
@@ -275,7 +291,7 @@ export const CONTENT = {
       eyebrow: 'Custom UI framework · .NET 10 · AGPL-3.0',
       title: 'Minecraft',
       titleAccent: 'launcher.',
-      desc: 'Install versions, add mods, manage accounts, start a LAN session — one window. The interface runs on a UI framework written from scratch; builds for Windows and Linux.',
+      desc: 'Install versions, add mods, manage accounts, start a LAN session — one window. The interface runs on a UI framework written from scratch; builds for Windows, Linux and macOS.',
       primary: 'Download',
       secondary: 'See it on GitHub',
       tabs: [
@@ -311,13 +327,13 @@ export const CONTENT = {
         { label: 'Runtime', ours: 'Framework-dependent single file; .NET 10 must be installed' },
         { label: 'Mod source', ours: 'Modrinth' },
         { label: 'Accounts', ours: 'Microsoft, offline, Yggdrasil' },
-        { label: 'Interface', ours: 'Custom framework Vibrant.UI: self-drawn with SkiaSharp, Win32 / X11 backends, light and dark themes, editable accent colour' },
+        { label: 'Interface', ours: 'Custom framework Vibrant.UI: self-drawn with SkiaSharp, Win32 / X11 / AppKit backends, light and dark themes, editable accent colour' },
         { label: 'Multiplayer', ours: 'EasyTier virtual LAN built in, no public IP needed' },
         { label: 'Licence', ours: 'AGPL-3.0' }
       ],
       matrix: {
         title: { zh: 'Platforms and architectures', en: 'Platforms and architectures' },
-        sub: { zh: 'Three build targets across Windows and Linux.', en: 'Three build targets across Windows and Linux.' },
+        sub: { zh: 'Five build targets across Windows, Linux and macOS.', en: 'Five build targets across Windows, Linux and macOS.' },
         foot: { zh: 'build targets', en: 'build targets' },
         groups: [
           {
@@ -329,6 +345,11 @@ export const CONTENT = {
             os: 'Linux',
             note: { zh: 'glibc 2.31+', en: 'glibc 2.31+' },
             archs: ['x64', 'ARM64']
+          },
+          {
+            os: 'macOS',
+            note: { zh: '12 or later', en: '12 or later' },
+            archs: ['Apple silicon', 'Intel']
           }
         ]
       }
@@ -336,7 +357,7 @@ export const CONTENT = {
     download: {
       kicker: 'Download',
       title: 'Download',
-      sub: 'Windows ships as zip, Linux as tar.gz. The runtime is not bundled — install .NET 10 first.',
+      sub: 'Windows ships as zip, Linux as tar.gz, macOS as tar.gz with an .app inside. The runtime is not bundled — install .NET 10 first.',
       latest: 'Latest',
       published: 'Released',
       form: 'No runtime',
@@ -382,6 +403,7 @@ export const CONTENT = {
       sub: 'Anything missing? Ask in Issues.',
       items: [
         { q: 'Do I need to install Java or .NET?', a: 'Java no, .NET 10 yes. The package ships without a runtime — install the Desktop Runtime from dotnet.microsoft.com once. Java is downloaded to match the game version; if you would rather use your own, point Settings at a local JDK.' },
+        { q: 'On macOS I get "is damaged and can\u2019t be opened".', a: 'That is Gatekeeper reacting to a browser-downloaded bundle that is not signed by a registered developer. Run the install.command inside the archive once — it strips the quarantine attribute and re-signs the app locally. If it still refuses, run xattr -dr com.apple.quarantine /Applications/VibrantbitLauncher.app and codesign --force --deep --sign - /Applications/VibrantbitLauncher.app in Terminal.' },
         { q: 'Which loaders work?', a: 'Forge, NeoForge, Fabric, Quilt and vanilla. Forge and NeoForge maven hosts are often unreachable in mainland China, so it switches to the BMCLAPI mirror.' },
         { q: 'What are the April Fools versions?', a: 'Mojang\'s manifest has no such category — 15w14a, 24w14potato and friends are tagged as snapshots. The launcher recognises the eight by id so they do not clutter the snapshot list.' },
         { q: 'Can it import instances from another launcher?', a: 'A standard .minecraft version folder can go into versions, and the version page imports mods and zip archives. Modpacks work as mrpack or zip, with missing assets restored during install.' },

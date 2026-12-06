@@ -1,27 +1,60 @@
 {
-  "generatedAt": "2026-12-06T01:27:54.736Z",
+  "generatedAt": "2026-12-06T02:01:46.463Z",
   "source": "https://api.github.com/repos/EasyColorful666/VibrantbitLauncher.New/releases?per_page=100",
-  "tag": "v1.0.14.0",
-  "version": "1.0.14.0",
+  "tag": "v1.0.15.0",
+  "version": "1.0.15.0",
   "publishedAt": "2026-12-06",
-  "htmlUrl": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/tag/v1.0.14.0",
+  "htmlUrl": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/tag/v1.0.15.0",
   "assets": {
     "SHA256SUMS.txt": {
-      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/SHA256SUMS.txt",
-      "size": 303
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/SHA256SUMS.txt",
+      "size": 505
     },
     "VibrantbitLauncher-linux-arm64.tar.gz": {
-      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-linux-arm64.tar.gz",
-      "size": 5874353
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/VibrantbitLauncher-linux-arm64.tar.gz",
+      "size": 5874407
     },
     "VibrantbitLauncher-linux-x64.tar.gz": {
-      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-linux-x64.tar.gz",
-      "size": 6268637
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/VibrantbitLauncher-linux-x64.tar.gz",
+      "size": 6269036
+    },
+    "VibrantbitLauncher-osx-arm64.tar.gz": {
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/VibrantbitLauncher-osx-arm64.tar.gz",
+      "size": 9463512
+    },
+    "VibrantbitLauncher-osx-x64.tar.gz": {
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/VibrantbitLauncher-osx-x64.tar.gz",
+      "size": 9521001
     },
     "VibrantbitLauncher-win-x64.zip": {
-      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-win-x64.zip",
-      "size": 6848757
+      "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.15.0/VibrantbitLauncher-win-x64.zip",
+      "size": 6848472
     }
   },
-  "history": []
+  "history": [
+    {
+      "tag": "v1.0.14.0",
+      "version": "1.0.14.0",
+      "publishedAt": "2026-12-06",
+      "htmlUrl": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/tag/v1.0.14.0",
+      "assets": {
+        "SHA256SUMS.txt": {
+          "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/SHA256SUMS.txt",
+          "size": 303
+        },
+        "VibrantbitLauncher-linux-arm64.tar.gz": {
+          "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-linux-arm64.tar.gz",
+          "size": 5874353
+        },
+        "VibrantbitLauncher-linux-x64.tar.gz": {
+          "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-linux-x64.tar.gz",
+          "size": 6268637
+        },
+        "VibrantbitLauncher-win-x64.zip": {
+          "url": "https://github.com/EasyColorful666/VibrantbitLauncher.New/releases/download/v1.0.14.0/VibrantbitLauncher-win-x64.zip",
+          "size": 6848757
+        }
+      }
+    }
+  ]
 }

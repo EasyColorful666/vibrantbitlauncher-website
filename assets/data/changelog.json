@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-06T01:20:30.102Z",
+  "generatedAt": "2026-12-06T02:01:48.815Z",
   "source": "https://raw.githubusercontent.com/EasyColorful666/VibrantbitLauncher.New/main/CHANGELOG.md",
-  "count": 145,
+  "count": 146,
   "releases": [
+    {
+      "version": "1.0.15.0",
+      "date": "2026-12-06",
+      "changes": 2,
+      "sections": [
+        {
+          "kind": "新增",
+          "items": [
+            {
+              "html": "macOS 版回来了。发布页现在有 <code>VibrantbitLauncher-osx-arm64.tar.gz</code>（Apple 芯片）和 <code>VibrantbitLauncher-osx-x64.tar.gz</code>（Intel 芯片）两个包，解压出来是一个 <code>VibrantbitLauncher.app</code>，拖进「应用程序」就能用。包里的 <code>install.command</code> 双击一下会补好可执行位、去掉下载隔离属性并做一次本地签名。"
+            },
+            {
+              "html": "macOS 上关窗就是退出程序（那个平台没有托盘图标），启动器内置的更新在 macOS 上会整块替换 <code>.app</code> 并自动重签，不会再出现「更新完打不开」。"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0.14.0",
       "date": "2026-12-06",
