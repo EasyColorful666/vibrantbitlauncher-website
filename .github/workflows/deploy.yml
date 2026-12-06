@@ -29,8 +29,8 @@ permissions:
 
 env:
   # 站点更新日志的来源：CHANGELOG.md 所在的仓库与分支
-  UPSTREAM_REPO: EasyColorful666/VibrantbitLauncher.Avalonia
-  UPSTREAM_REF: master
+  UPSTREAM_REPO: EasyColorful666/VibrantbitLauncher.New
+  UPSTREAM_REF: main
 
 # 已绑定自定义域名 vbl.easycolorful.cn，站点挂在根路径，baseURL 用默认的 '/'。
 # 如果哪天去掉自定义域名、退回 https://<user>.github.io/<repo>/，把下面两行加回来：
