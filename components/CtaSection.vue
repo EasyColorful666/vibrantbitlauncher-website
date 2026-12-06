@@ -17,7 +17,7 @@ const { c } = useSite()
           </a>
           <a
             class="btn btn--secondary btn--lg"
-            href="https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/releases"
+            href="https://github.com/EasyColorful666/VibrantbitLauncher.New/releases"
             target="_blank"
             rel="noopener"
           >

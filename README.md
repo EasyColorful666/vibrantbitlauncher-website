@@ -1,6 +1,6 @@
 # Vibrantbit Launcher 官网
 
-VibrantbitLauncher.Avalonia 的官方网站。Nuxt 3 + Vue 3 单页静态站，样式是手写的 scoped CSS，
+VibrantbitLauncher.New 的官方网站。Nuxt 3 + Vue 3 单页静态站，样式是手写的 scoped CSS，
 设计语言用 Fluent（圆角、Mica 底色、acrylic 顶栏、Fluent 动效曲线），配色跟启动器默认的
 `#0078D4` 一致。
 
@@ -245,7 +245,7 @@ rm -rf node_modules package-lock.json && npm install
 | 主题色、圆角、阴影 | `assets/css/main.css` 里的 CSS 变量 |
 
 更新日志的解析脚本在 `scripts/build-changelog.mjs`，默认读
-`E:/VibrantbitLauncher.Avalonia/CHANGELOG.md`，也可以用 `CHANGELOG_PATH` 环境变量指定别的路径。
+`E:/VibrantbitLauncher/CHANGELOG.md`，也可以用 `CHANGELOG_PATH` 环境变量指定别的路径。
 下载区显示的版本号和日期直接取这份 JSON 的第一条，不需要两处改。
 
 ## 目录

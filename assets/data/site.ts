@@ -3,35 +3,23 @@
 export const SITE = {
   brand: 'Vibrantbit',
   brandSuffix: 'Launcher',
-  repo: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia',
-  releases: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/releases',
-  issues: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/issues',
-  version: '1.0.10.4',
-  releasedAt: '2026-10-22',
+  repo: 'https://github.com/EasyColorful666/VibrantbitLauncher.New',
+  releases: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/releases',
+  issues: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/issues',
+  version: '1.0.14.0',
+  releasedAt: '2026-12-06',
   accent: '#0078D4'
 }
 
-/* 下载清单：与 publish-all.sh 的 ALL_RIDS 一一对应 */
+/* 下载清单：与 .github/workflows/release.yml 的构建矩阵一一对应 */
 export const PLATFORMS = [
   {
     id: 'windows',
     icon: 'monitor',
     name: { zh: 'Windows', en: 'Windows' },
-    arch: { zh: 'Windows 10 / 11，老机器可用兼容模式', en: 'Windows 10 / 11, compatibility mode for older machines' },
+    arch: { zh: 'Windows 10 / 11，64 位', en: 'Windows 10 / 11, 64-bit' },
     assets: [
-      { rid: 'win-x64', arch: 'x64', file: 'VibrantbitLauncher.Avalonia-win-x64.zip', fmt: 'zip', note: { zh: '大多数机器选这个', en: 'For most machines' } },
-      { rid: 'win-x86', arch: 'x86', file: 'VibrantbitLauncher.Avalonia-win-x86.zip', fmt: 'zip', note: { zh: '32 位系统', en: '32-bit systems' } },
-      { rid: 'win-arm64', arch: 'ARM64', file: 'VibrantbitLauncher.Avalonia-win-arm64.zip', fmt: 'zip', note: { zh: 'ARM 笔记本', en: 'ARM laptops' } }
-    ]
-  },
-  {
-    id: 'macos',
-    icon: 'command',
-    name: { zh: 'macOS', en: 'macOS' },
-    arch: { zh: 'macOS 11 及以上', en: 'macOS 11 or later' },
-    assets: [
-      { rid: 'osx-arm64', arch: 'Apple Silicon', file: 'VibrantbitLauncher.Avalonia-osx-arm64.tar.gz', fmt: 'tar.gz / .app', note: { zh: 'M 系列芯片', en: 'M-series chips' } },
-      { rid: 'osx-x64', arch: 'Intel', file: 'VibrantbitLauncher.Avalonia-osx-x64.tar.gz', fmt: 'tar.gz / .app', note: { zh: 'Intel 的 Mac', en: 'Intel Macs' } }
+      { rid: 'win-x64', arch: 'x64', file: 'VibrantbitLauncher-win-x64.zip', fmt: 'zip', note: { zh: '解压即用', en: 'Unzip and run' } }
     ]
   },
   {
@@ -40,8 +28,8 @@ export const PLATFORMS = [
     name: { zh: 'Linux', en: 'Linux' },
     arch: { zh: '常见发行版，glibc 2.31 以上', en: 'Common distros, glibc 2.31+' },
     assets: [
-      { rid: 'linux-x64', arch: 'x64', file: 'VibrantbitLauncher.Avalonia-linux-x64.tar.gz', fmt: 'tar.gz', note: { zh: 'x86_64', en: 'x86_64' } },
-      { rid: 'linux-arm64', arch: 'ARM64', file: 'VibrantbitLauncher.Avalonia-linux-arm64.tar.gz', fmt: 'tar.gz', note: { zh: 'ARM 设备', en: 'ARM devices' } }
+      { rid: 'linux-x64', arch: 'x64', file: 'VibrantbitLauncher-linux-x64.tar.gz', fmt: 'tar.gz', note: { zh: 'x86_64 / AMD64', en: 'x86_64 / AMD64' } },
+      { rid: 'linux-arm64', arch: 'ARM64', file: 'VibrantbitLauncher-linux-arm64.tar.gz', fmt: 'tar.gz', note: { zh: 'aarch64 / 树莓派', en: 'aarch64 / Raspberry Pi' } }
     ]
   }
 ]
@@ -82,10 +70,10 @@ export const CONTENT = {
       allVersions: '在 GitHub 上看全部版本'
     },
     hero: {
-      eyebrow: 'Avalonia · .NET 10 · AGPL-3.0',
+      eyebrow: '自研界面框架 · .NET 10 · AGPL-3.0',
       title: 'Minecraft',
       titleAccent: '启动器。',
-      desc: '装版本、装模组、管账号、开联机，一个窗口里做完。Windows、Linux、macOS 都有对应的包。',
+      desc: '装版本、装模组、管账号、开联机，一个窗口里做完。界面跑在自己写的 UI 框架上，Windows 和 Linux 都有对应的包。',
       primary: '下载',
       secondary: '去 GitHub 看看',
       tabs: [
@@ -94,13 +82,14 @@ export const CONTENT = {
         { id: 'download', label: '下载中心' }
       ],
       caption: '截图来自启动器实际界面。',
-      facts: ['不含运行时，需 .NET 10', '7 个平台架构', 'AGPL-3.0 开源']
+      facts: ['自研界面框架，不依赖现成 UI 库', '不含运行时，需 .NET 10', 'AGPL-3.0 开源']
     },
     features: {
       kicker: '功能',
       title: '主要功能',
       sub: '装游戏、装模组、进服务器，用到的都在这。',
       items: [
+        { icon: 'sparkles', title: '自研界面框架', desc: '界面不是搭在现成 UI 库上的：布局、绘制、文本、输入、窗口全部自己做，材质也自己做 —— 标题栏和侧栏那层磨砂玻璃是真的去读背后像素再糊一遍，不是贴一张模糊图。' },
         { icon: 'layers', title: '启动页就是主页', desc: '打开就是版本列表，选一个，点下面的「启动游戏」。右边常驻快捷设置：Minecraft 文件夹、Java 路径、外观亮色或深蓝，不用翻设置页。' },
         { icon: 'boxes', title: '下载中心', desc: '左栏分游戏版本、社区资源、Java 三块，社区资源下面还有模组、整合包、数据包、资源包、光影。搜版本时会显示「显示 103 / 共 920 个版本」。' },
         { icon: 'download', title: '安装版本', desc: '原版和 Forge、NeoForge、Fabric、Quilt 共用一套安装流程，需要的库和资源会自己下完；连不上官方源时走 BMCLAPI。' },
@@ -117,27 +106,22 @@ export const CONTENT = {
       sub: '运行环境、支持范围、许可，都在这一页说清楚。',
       cols: ['项目', '说明'],
       rows: [
-        { label: '运行环境', ours: '自包含发布，目标机器不用装 .NET（win-x64 剪裁后 29 MB）' },
+        { label: '运行环境', ours: '框架依赖的单文件发布，机器上要有 .NET 10 运行时' },
         { label: '模组来源', ours: 'Modrinth' },
         { label: '账号', ours: '微软正版、离线名字、Yggdrasil 外置登录' },
-        { label: '界面', ours: 'Avalonia + Fluent，亮暗主题、主题色可改' },
+        { label: '界面', ours: '自研框架 Vibrant.UI：SkiaSharp 自绘，Win32 / X11 后端，亮暗主题与主题色可改' },
         { label: '联机', ours: '内置 EasyTier 虚拟局域网，不用公网 IP' },
         { label: '许可', ours: 'AGPL-3.0' }
       ],
       matrix: {
         title: { zh: '平台与架构', en: 'Platforms and architectures' },
-        sub: { zh: '七个构建目标，覆盖桌面三平台。', en: 'Seven build targets across three desktop platforms.' },
+        sub: { zh: '三个构建目标，覆盖 Windows 与 Linux。', en: 'Three build targets across Windows and Linux.' },
         foot: { zh: '个构建目标', en: 'build targets' },
         groups: [
           {
             os: 'Windows',
-            note: { zh: '10 / 11，老机器可用兼容模式', en: '10 / 11, compatibility mode for older machines' },
-            archs: ['x64', 'x86', 'ARM64']
-          },
-          {
-            os: 'macOS',
-            note: { zh: '11 及以上', en: '11 or later' },
-            archs: ['Apple Silicon', 'Intel']
+            note: { zh: '10 / 11，64 位', en: '10 / 11, 64-bit' },
+            archs: ['x64']
           },
           {
             os: 'Linux',
@@ -150,7 +134,7 @@ export const CONTENT = {
     download: {
       kicker: '下载',
       title: '下载',
-      sub: 'Windows 用 zip，macOS 和 Linux 用 tar.gz。包内不含运行时，需要先装 .NET 10。',
+      sub: 'Windows 用 zip，Linux 用 tar.gz。包内不含运行时，需要先装 .NET 10。',
       latest: '最新版',
       published: '发布于',
       form: '不含运行时',
@@ -245,8 +229,8 @@ export const CONTENT = {
         {
           title: '资源',
           links: [
-            { label: 'GitHub Releases', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/releases', external: true },
-            { label: 'CHANGELOG.md', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/blob/master/CHANGELOG.md', external: true },
+            { label: 'GitHub Releases', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/releases', external: true },
+            { label: 'CHANGELOG.md', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/blob/main/CHANGELOG.md', external: true },
             { label: 'Modrinth', href: 'https://modrinth.com', external: true },
             { label: 'BMCLAPI', href: 'https://bmclapidoc.bangbang93.com/', external: true }
           ]
@@ -254,15 +238,15 @@ export const CONTENT = {
         {
           title: '项目',
           links: [
-            { label: 'GitHub', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia', external: true },
-            { label: '问题反馈', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/issues', external: true },
-            { label: 'Avalonia', href: 'https://avaloniaui.net', external: true },
+            { label: 'GitHub', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New', external: true },
+            { label: '问题反馈', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/issues', external: true },
+            { label: '界面框架', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/tree/main/VibrantUI', external: true },
             { label: '.NET 10', href: 'https://dotnet.microsoft.com', external: true }
           ]
         }
       ],
       meta: '© 2026 Vibrantbit Launcher',
-      built: 'Avalonia · .NET 10 · AGPL-3.0',
+      built: '自研框架 · .NET 10 · AGPL-3.0',
       disclaimer: '这不是 Minecraft 官方服务，也没经过 Mojang 或 Microsoft 批准。Minecraft 是 Mojang Synergies AB 的商标。'
     }
   },
@@ -288,10 +272,10 @@ export const CONTENT = {
       allVersions: 'All releases on GitHub'
     },
     hero: {
-      eyebrow: 'Avalonia · .NET 10 · AGPL-3.0',
+      eyebrow: 'Custom UI framework · .NET 10 · AGPL-3.0',
       title: 'Minecraft',
       titleAccent: 'launcher.',
-      desc: 'Install versions, add mods, manage accounts, start a LAN session — one window. Builds for Windows, Linux and macOS.',
+      desc: 'Install versions, add mods, manage accounts, start a LAN session — one window. The interface runs on a UI framework written from scratch; builds for Windows and Linux.',
       primary: 'Download',
       secondary: 'See it on GitHub',
       tabs: [
@@ -300,13 +284,14 @@ export const CONTENT = {
         { id: 'download', label: 'Downloads' }
       ],
       caption: 'Screenshots taken from the actual launcher.',
-      facts: ['Requires .NET 10', '7 build targets', 'AGPL-3.0']
+      facts: ['Custom UI framework, no off-the-shelf UI library', 'Requires .NET 10', 'AGPL-3.0']
     },
     features: {
       kicker: 'Features',
       title: 'What it does',
       sub: 'Installing the game, adding mods, joining a server — all in one window.',
       items: [
+        { icon: 'sparkles', title: 'A UI framework of its own', desc: 'The interface is not built on an off-the-shelf UI library: layout, drawing, text, input and windowing are all implemented in-house, materials included — the frosted glass on the title bar reads the pixels behind it and blurs them, instead of sliding a pre-blurred picture underneath.' },
         { icon: 'layers', title: 'The home page is a launch page', desc: 'It opens on your version list: pick one, press Play. Quick settings stay on the right — Minecraft folder, Java path, light or dark-blue appearance — so you do not have to dig through Settings.' },
         { icon: 'boxes', title: 'Downloads hub', desc: 'The left rail splits into game versions, community content (mods, modpacks, data packs, resource packs, shaders) and Java. Searching shows "showing 103 of 920 versions".' },
         { icon: 'download', title: 'Install versions', desc: 'Vanilla and Forge, NeoForge, Fabric, Quilt share one install flow. Libraries and assets are fetched automatically, with a BMCLAPI fallback when official hosts are unreachable.' },
@@ -323,27 +308,22 @@ export const CONTENT = {
       sub: 'Runtime, supported range and licence, all in one place.',
       cols: ['Item', 'Detail'],
       rows: [
-        { label: 'Runtime', ours: 'Self-contained; nothing to install (win-x64 is 29 MB after trimming)' },
+        { label: 'Runtime', ours: 'Framework-dependent single file; .NET 10 must be installed' },
         { label: 'Mod source', ours: 'Modrinth' },
         { label: 'Accounts', ours: 'Microsoft, offline, Yggdrasil' },
-        { label: 'Interface', ours: 'Avalonia + Fluent, light and dark themes, editable accent colour' },
+        { label: 'Interface', ours: 'Custom framework Vibrant.UI: self-drawn with SkiaSharp, Win32 / X11 backends, light and dark themes, editable accent colour' },
         { label: 'Multiplayer', ours: 'EasyTier virtual LAN built in, no public IP needed' },
         { label: 'Licence', ours: 'AGPL-3.0' }
       ],
       matrix: {
         title: { zh: 'Platforms and architectures', en: 'Platforms and architectures' },
-        sub: { zh: 'Seven build targets across three desktop platforms.', en: 'Seven build targets across three desktop platforms.' },
+        sub: { zh: 'Three build targets across Windows and Linux.', en: 'Three build targets across Windows and Linux.' },
         foot: { zh: 'build targets', en: 'build targets' },
         groups: [
           {
             os: 'Windows',
-            note: { zh: '10 / 11, compatibility mode for older machines', en: '10 / 11, compatibility mode for older machines' },
-            archs: ['x64', 'x86', 'ARM64']
-          },
-          {
-            os: 'macOS',
-            note: { zh: '11 or later', en: '11 or later' },
-            archs: ['Apple Silicon', 'Intel']
+            note: { zh: '10 / 11, 64-bit', en: '10 / 11, 64-bit' },
+            archs: ['x64']
           },
           {
             os: 'Linux',
@@ -356,7 +336,7 @@ export const CONTENT = {
     download: {
       kicker: 'Download',
       title: 'Download',
-      sub: 'Windows ships as zip, macOS and Linux as tar.gz. The runtime is not bundled — install .NET 10 first.',
+      sub: 'Windows ships as zip, Linux as tar.gz. The runtime is not bundled — install .NET 10 first.',
       latest: 'Latest',
       published: 'Released',
       form: 'No runtime',
@@ -451,8 +431,8 @@ export const CONTENT = {
         {
           title: 'Resources',
           links: [
-            { label: 'GitHub Releases', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/releases', external: true },
-            { label: 'CHANGELOG.md', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/blob/master/CHANGELOG.md', external: true },
+            { label: 'GitHub Releases', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/releases', external: true },
+            { label: 'CHANGELOG.md', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/blob/main/CHANGELOG.md', external: true },
             { label: 'Modrinth', href: 'https://modrinth.com', external: true },
             { label: 'BMCLAPI', href: 'https://bmclapidoc.bangbang93.com/', external: true }
           ]
@@ -460,15 +440,15 @@ export const CONTENT = {
         {
           title: 'Project',
           links: [
-            { label: 'GitHub', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia', external: true },
-            { label: 'Issues', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/issues', external: true },
-            { label: 'Avalonia', href: 'https://avaloniaui.net', external: true },
+            { label: 'GitHub', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New', external: true },
+            { label: 'Issues', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/issues', external: true },
+            { label: 'UI framework', href: 'https://github.com/EasyColorful666/VibrantbitLauncher.New/tree/main/VibrantUI', external: true },
             { label: '.NET 10', href: 'https://dotnet.microsoft.com', external: true }
           ]
         }
       ],
       meta: '© 2026 Vibrantbit Launcher',
-      built: 'Avalonia · .NET 10 · AGPL-3.0',
+      built: 'Custom UI framework · .NET 10 · AGPL-3.0',
       disclaimer: 'This is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.'
     }
   }

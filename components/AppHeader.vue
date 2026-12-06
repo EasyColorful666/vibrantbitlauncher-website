@@ -111,7 +111,7 @@ watch(open, (v) => {
 
         <a
           class="icon-btn hide-sm"
-          href="https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia"
+          href="https://github.com/EasyColorful666/VibrantbitLauncher.New"
           target="_blank"
           rel="noopener"
           aria-label="GitHub"
@@ -143,7 +143,7 @@ watch(open, (v) => {
       </a>
       <a
         class="panel-link panel-link--ghost"
-        href="https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia"
+        href="https://github.com/EasyColorful666/VibrantbitLauncher.New"
         target="_blank"
         rel="noopener"
         @click="open = false"

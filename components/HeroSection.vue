@@ -30,7 +30,7 @@ const ghost = computed(() => c.value.hero.facts)
             </a>
             <a
               class="btn btn--secondary btn--lg"
-              href="https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia"
+              href="https://github.com/EasyColorful666/VibrantbitLauncher.New"
               target="_blank"
               rel="noopener"
             >

@@ -93,7 +93,7 @@ onMounted(() => {
           <div class="badges">
             <span class="badge"><i class="dot" style="color: var(--success)" />AGPL-3.0</span>
             <span class="badge"><i class="dot" style="color: var(--accent)" />.NET 10</span>
-            <span class="badge"><i class="dot" style="color: var(--violet-text)" />Avalonia</span>
+            <span class="badge"><i class="dot" style="color: var(--violet-text)" />Vibrant.UI</span>
           </div>
         </div>
 

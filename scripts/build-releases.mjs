@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const UPSTREAM_API =
-  'https://api.github.com/repos/EasyColorful666/VibrantbitLauncher.Avalonia/releases?per_page=100'
+  'https://api.github.com/repos/EasyColorful666/VibrantbitLauncher.New/releases?per_page=100'
 // 历史版本留几条：再往前的版本文件结构不一样（早期只有单文件包），
 // 页面列出下载按钮反而会点出 404，留近 20 个够用，剩下的引导去 GitHub。
 const HISTORY_LIMIT = 20

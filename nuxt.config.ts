@@ -20,9 +20,9 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://vbl.easycolorful.c
 const siteName = 'Vibrantbit Launcher'
 const siteTitle = 'Vibrantbit Launcher — 跨平台 Minecraft 启动器'
 const siteDesc =
-  'Vibrantbit Launcher 是基于 Avalonia 与 .NET 10 的跨平台 Minecraft 启动器：Fluent 主题、Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows / macOS / Linux 七种架构都有发布包。'
+  'Vibrantbit Launcher 是界面跑在自研 UI 框架上的跨平台 Minecraft 启动器：布局、绘制、文本、输入、窗口全部自己实现，不依赖现成 UI 库；Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows 与 Linux 都有发布包。'
 const ogImage = `${siteUrl}/screens/launch.png`
-const repoUrl = 'https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia'
+const repoUrl = 'https://github.com/EasyColorful666/VibrantbitLauncher.New'
 
 // 版本号取自构建时生成的 releases.json，读不到就退回占位值（不影响构建）
 let softwareVersion = '1.0.37.0'
@@ -64,7 +64,7 @@ const jsonLd = {
       description: siteDesc,
       applicationCategory: 'GameApplication',
       applicationSubCategory: 'Minecraft launcher',
-      operatingSystem: 'Windows, macOS, Linux',
+      operatingSystem: 'Windows, Linux',
       softwareVersion,
       inLanguage: 'zh-CN',
       url: `${siteUrl}/`,
@@ -113,7 +113,7 @@ export default defineNuxtConfig({
         {
           name: 'keywords',
           content:
-            'Minecraft 启动器, 我的世界启动器, Minecraft launcher, Avalonia, 跨平台启动器, Modrinth, Forge, Fabric, NeoForge, Quilt, 联机'
+            'Minecraft 启动器, 我的世界启动器, Minecraft launcher, 自研界面框架, 跨平台启动器, Modrinth, Forge, Fabric, NeoForge, Quilt, 联机'
         },
         { name: 'author', content: 'Vibrantbit' },
         {

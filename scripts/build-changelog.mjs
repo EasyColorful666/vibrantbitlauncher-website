@@ -2,7 +2,7 @@
  * 把启动器仓库的 CHANGELOG.md 解析成站点用的 JSON。
  *
  *   node scripts/build-changelog.mjs
- *   CHANGELOG_PATH=E:/VibrantbitLauncher.Avalonia/CHANGELOG.md node scripts/build-changelog.mjs
+ *   CHANGELOG_PATH=E:/VibrantbitLauncher/CHANGELOG.md node scripts/build-changelog.mjs
  *
  * 默认从 GitHub 上拉启动器仓库 master 分支的 CHANGELOG.md（需要 Node 18+ 的 fetch），
  * 也可用 CHANGELOG_PATH 指向本地文件或别的地址。
@@ -16,7 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 // 数据源头永远是启动器仓库的这个文件；CHANGELOG_PATH 只是「从哪儿读」的覆盖，
 // 不影响写进 JSON 的 source（否则 CI 里会记成 $RUNNER_TEMP 的临时路径）。
 const UPSTREAM_URL =
-  'https://raw.githubusercontent.com/EasyColorful666/VibrantbitLauncher.Avalonia/master/CHANGELOG.md'
+  'https://raw.githubusercontent.com/EasyColorful666/VibrantbitLauncher.New/main/CHANGELOG.md'
 const SOURCE = process.env.CHANGELOG_PATH || UPSTREAM_URL
 const OUT = resolve(root, 'assets/data/changelog.json')
 

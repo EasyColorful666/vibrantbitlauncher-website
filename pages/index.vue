@@ -4,9 +4,9 @@ const { c, isEn } = useSite()
 // 描述里不要再写体积：发布包已经从「自带运行时」改成「不含运行时」，
 // 写死的 MB 数只会越来越不准，还会和下载板块自相矛盾。
 const ZH_DESC =
-  'Vibrantbit Launcher 是基于 Avalonia 与 .NET 10 的跨平台 Minecraft 启动器：Fluent 主题、Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows / macOS / Linux 七种架构都有发布包。'
+  'Vibrantbit Launcher 是界面跑在自研 UI 框架上的跨平台 Minecraft 启动器：布局、绘制、文本、输入、窗口全部自己实现，不依赖现成 UI 库；Forge/Fabric/NeoForge/Quilt 四种加载器、Modrinth 模组中心、内置联机与崩溃修复，Windows 与 Linux 都有发布包。'
 const EN_DESC =
-  'Vibrantbit Launcher is a Fluent-themed cross-platform Minecraft launcher built with Avalonia and .NET 10: Forge, Fabric, NeoForge and Quilt, a Modrinth browser, built-in multiplayer and crash fixes, with builds for seven architectures on Windows, macOS and Linux.'
+  'Vibrantbit Launcher is a cross-platform Minecraft launcher whose interface runs on a UI framework written from scratch — layout, drawing, text, input and windowing are all in-house, with no off-the-shelf UI library: Forge, Fabric, NeoForge and Quilt, a Modrinth browser, built-in multiplayer and crash fixes, with builds for Windows and Linux.'
 
 const ZH_TITLE = 'Vibrantbit Launcher — 跨平台 Minecraft 启动器'
 const EN_TITLE = 'Vibrantbit Launcher — Cross-platform Minecraft launcher'

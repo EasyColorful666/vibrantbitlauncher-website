@@ -16,7 +16,7 @@ function toggle(i: number) {
         <p class="section-sub">{{ c.faq.sub }}</p>
         <a
           class="ask"
-          href="https://github.com/EasyColorful666/VibrantbitLauncher.Avalonia/issues"
+          href="https://github.com/EasyColorful666/VibrantbitLauncher.New/issues"
           target="_blank"
           rel="noopener"
         >
